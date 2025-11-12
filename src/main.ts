@@ -4,4 +4,10 @@ const docs = import.meta.glob("./docs/*.mdx", {
   eager: true,
 });
 
-console.log(docs);
+async function run() {
+  const foo = await import("./docs/foo.mdx?raw");
+  console.log(foo);
+  console.log(docs);
+}
+
+run();
